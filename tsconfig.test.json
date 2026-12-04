@@ -3,6 +3,9 @@
   "include": ["src/**/*"],
   "compilerOptions": {
     "noEmit": true,
-    "types": ["node", "jest"]
+    // The tests import `@apollo/server`'s subpath exports (like
+    // `@apollo/server/plugin/drainHttpServer`), which the base config's
+    // resolution mode cannot see.
+    "moduleResolution": "bundler"
   }
 }

@@ -12,8 +12,9 @@ import type { RequestListener } from 'http';
 import http from 'http';
 import { expressMiddleware } from '..';
 import { urlForHttpServer } from './utils';
+import * as vitest from 'vitest';
 
-defineIntegrationTestSuite(async function (
+async function createServer(
   serverOptions: ApolloServerOptions<BaseContext>,
   testOptions?: CreateServerForIntegrationTestsOptions,
 ): Promise<CreateServerForIntegrationTestsResult> {
@@ -44,4 +45,6 @@ defineIntegrationTestSuite(async function (
     httpServer.listen({ port: 0 }, resolve);
   });
   return { server, url: urlForHttpServer(httpServer) };
-});
+}
+
+defineIntegrationTestSuite(vitest, createServer);
