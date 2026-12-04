@@ -19,9 +19,12 @@ jobs:
     name: Build and test with Node ${{ matrix.node }}
     steps:
     - uses: actions/checkout@v4
-    - uses: ./.github/actions/node
+    - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5
       with:
-        node-version-override: ${{ matrix.node }}
+        mise_toml: |
+          [tools]
+          node = "${{ matrix.node }}"
+    - run: npm ci
     - run: npm test
 
   prettier:
@@ -29,7 +32,8 @@ jobs:
     name: Prettier
     steps:
     - uses: actions/checkout@v4
-    - uses: ./.github/actions/node
+    - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5
+    - run: npm ci
     - run: npm run prettier-check
 
   lint:
@@ -37,7 +41,8 @@ jobs:
     name: Lint
     steps:
     - uses: actions/checkout@v4
-    - uses: ./.github/actions/node
+    - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5
+    - run: npm ci
     - run: npm run lint
 
   spell-check:
@@ -45,7 +50,8 @@ jobs:
     name: Spell Check
     steps:
     - uses: actions/checkout@v4
-    - uses: ./.github/actions/node
+    - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5
+    - run: npm ci
     - run: npm run spell-check
 
   # Ensure that any PR that changes packages has a changeset on it (perhaps an
@@ -61,5 +67,6 @@ jobs:
       with:
         # This makes Actions fetch all Git history so that Changesets can generate changelogs with the correct commits
         fetch-depth: 0
-    - uses: ./.github/actions/node
+    - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5
+    - run: npm ci
     - run: npm run changeset-check
