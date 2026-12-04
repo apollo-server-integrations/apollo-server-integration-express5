@@ -4,6 +4,7 @@
 
 [tools]
 node = "24.13.0"
+npm = "11.21"
 
 [env]
 # Put binaries from npm-installed packages on PATH (eg `changeset`).
