@@ -1,11 +1,12 @@
 {
-  "$schema": "https://unpkg.com/@changesets/config@3.1.1/schema.json",
+  "$schema": "https://unpkg.com/@changesets/config@4.1.0/schema.json",
   "changelog": [
     "@changesets/changelog-github",
     { "repo": "apollo-server-integrations/apollo-server-integration-express5" }
   ],
   "commit": false,
   "access": "public",
+  "stagedPublishing": true,
   "baseBranch": "main",
   "changedFilePatterns": [
     "**", "!renovate.json5"
