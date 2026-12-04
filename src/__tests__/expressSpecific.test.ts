@@ -4,7 +4,7 @@ import compression, { filter as defaultFilter } from 'compression';
 import type { BaseContext } from '@apollo/server';
 import { ApolloServer } from '@apollo/server';
 import { expressMiddleware } from '..';
-import { it, expect } from '@jest/globals';
+import { it, expect } from 'vitest';
 import cors from 'cors';
 import { resolvable } from './utils';
 
@@ -67,18 +67,14 @@ it('incremental delivery works with compression', async () => {
     barrierString: String
   }
   `,
-    __testing_incrementalExecutionResults: {
-      initialResult: {
-        hasNext: true,
-        data: { testString: 'it works' },
+    resolvers: {
+      Query: {
+        testString: () => 'it works',
+        barrierString: async () => {
+          await sendSecondChunkBarrier;
+          return 'we waited';
+        },
       },
-      subsequentResults: (async function* () {
-        await sendSecondChunkBarrier;
-        yield {
-          hasNext: false,
-          incremental: [{ path: [], data: { barrierString: 'we waited' } }],
-        };
-      })(),
     },
   });
   await server.start();
@@ -99,7 +95,7 @@ it('incremental delivery works with compression', async () => {
 
   const resPromise = request(app)
     .post('/')
-    .set('accept', 'multipart/mixed; deferSpec=20220824, application/json')
+    .set('accept', 'multipart/mixed; incrementalSpec=v0.2, application/json')
     .parse((res, fn) => {
       res.text = '';
       res.setEncoding('utf8');
@@ -125,18 +121,18 @@ it('incremental delivery works with compression', async () => {
   // Confirm that the response has actually been gzipped.
   expect(res.header['content-encoding']).toMatchInlineSnapshot(`"gzip"`);
   expect(res.header['content-type']).toMatchInlineSnapshot(
-    `"multipart/mixed; boundary="-"; deferSpec=20220824"`,
+    `"multipart/mixed; boundary="-"; incrementalSpec=v0.2"`,
   );
   expect(res.text).toMatchInlineSnapshot(`
     "
     ---
     content-type: application/json; charset=utf-8
 
-    {"hasNext":true,"data":{"testString":"it works"}}
+    {"data":{"testString":"it works"},"pending":[{"id":"0","path":[]}],"hasNext":true}
     ---
     content-type: application/json; charset=utf-8
 
-    {"hasNext":false,"incremental":[{"path":[],"data":{"barrierString":"we waited"}}]}
+    {"hasNext":false,"incremental":[{"id":"0","data":{"barrierString":"we waited"}}],"completed":[{"id":"0"}]}
     -----
     "
   `);
@@ -201,5 +197,32 @@ it('supporting doubly-encoded variables example from migration guide', async () 
     })
     .expect(400, /in JSON at position 1/);
 
+  await server.stop();
+});
+
+// The integration testsuite checks that execution actually stops when the
+// client disconnects, but only if the integration passes an AbortSignal to
+// Apollo Server (it skips that check otherwise), so make sure that we do.
+it('passes an AbortSignal to Apollo Server', async () => {
+  let signal: AbortSignal | undefined;
+  const server = new ApolloServer({
+    typeDefs: 'type Query { f: ID }',
+    plugins: [
+      {
+        // eslint-disable-next-line @typescript-eslint/require-await
+        async requestDidStart({ request }) {
+          signal = request.http?.signal;
+        },
+      },
+    ],
+  });
+  await server.start();
+  const app = express();
+  app.use(json(), expressMiddleware(server));
+
+  await request(app).post('/').send({ query: '{ f }' }).expect(200);
+  expect(signal).toBeInstanceOf(AbortSignal);
+  // The client did not go away, so the signal is not aborted.
+  expect(signal!.aborted).toBe(false);
   await server.stop();
 });

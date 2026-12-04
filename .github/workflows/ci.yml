@@ -15,34 +15,25 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node: [ 20, 22, 24 ]
+        node: [ 22, 24, 26 ]
     name: Build and test with Node ${{ matrix.node }}
     steps:
     - uses: actions/checkout@v4
-    - uses: ./.github/actions/node
+    - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5
       with:
-        node-version-override: ${{ matrix.node }}
+        mise_toml: |
+          [tools]
+          node = "${{ matrix.node }}"
+    - run: npm ci
     - run: npm test
-
-  # This runs against an old alpha of GraphQL v17; hopefully Apollo Server v5
-  # will support the released version when they both come out.
-  graphql-17-alpha-incremental-delivery:
-    runs-on: ubuntu-latest
-    name: Test against GraphQL 17 alpha with incremental delivery
-    steps:
-    - uses: actions/checkout@v4
-    - uses: ./.github/actions/node
-    - run: npm i --legacy-peer-deps graphql@17.0.0-alpha.2
-    - run: npm test
-      env:
-        INCREMENTAL_DELIVERY_TESTS_ENABLED: 't'
 
   prettier:
     runs-on: ubuntu-latest
     name: Prettier
     steps:
     - uses: actions/checkout@v4
-    - uses: ./.github/actions/node
+    - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5
+    - run: npm ci
     - run: npm run prettier-check
 
   lint:
@@ -50,7 +41,8 @@ jobs:
     name: Lint
     steps:
     - uses: actions/checkout@v4
-    - uses: ./.github/actions/node
+    - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5
+    - run: npm ci
     - run: npm run lint
 
   spell-check:
@@ -58,7 +50,8 @@ jobs:
     name: Spell Check
     steps:
     - uses: actions/checkout@v4
-    - uses: ./.github/actions/node
+    - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5
+    - run: npm ci
     - run: npm run spell-check
 
   # Ensure that any PR that changes packages has a changeset on it (perhaps an
@@ -74,5 +67,6 @@ jobs:
       with:
         # This makes Actions fetch all Git history so that Changesets can generate changelogs with the correct commits
         fetch-depth: 0
-    - uses: ./.github/actions/node
+    - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5
+    - run: npm ci
     - run: npm run changeset-check

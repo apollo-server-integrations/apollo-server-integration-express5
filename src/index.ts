@@ -77,11 +77,21 @@ export function expressMiddleware<TContext extends BaseContext>(
       }
     }
 
+    // If the client goes away before we finish writing the response, tell
+    // Apollo Server so that execution can stop early.
+    const abortController = new AbortController();
+    res.once('close', () => {
+      if (!res.writableFinished) {
+        abortController.abort();
+      }
+    });
+
     const httpGraphQLRequest: HTTPGraphQLRequest = {
       method: req.method.toUpperCase(),
       headers,
       search: urlParse(req.url).search ?? '',
       body: req.body,
+      signal: abortController.signal,
     };
 
     const httpGraphQLResponse = await server.executeHTTPGraphQLRequest({

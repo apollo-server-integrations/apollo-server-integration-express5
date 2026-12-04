@@ -2,15 +2,15 @@
 
 ## **Introduction**
 
-This package integrates Apollo Server v4 with version 5 of the Express web framework, by exporting a middleware that executes GraphQL operations.
+This package integrates Apollo Server v6 with version 5 of the Express web framework, by exporting a middleware that executes GraphQL operations.
 
-It is identical to the middleware exported at `@apollo/server/express5` from the core `@apollo/server` v4 package, updated to support Express v5 instead of Express v4.
+It started as a copy of the middleware exported at `@apollo/server/express4` from the core `@apollo/server` v4 package, updated to support Express v5 instead of Express v4.
 
 ## **Requirements**
 
-- **[Node.js v20](https://nodejs.org/)** or later
+- **[Node.js v22.18](https://nodejs.org/)** or later. This package follows the same [Node.js support policy](https://www.apollographql.com/docs/apollo-server/previous-versions) as Apollo Server: it is supported only on versions of Node.js in Active or Maintenance LTS, and when a major version of Node.js reaches end-of-life, a minor release of this package may drop support for it.
 - **[Express v5](https://expressjs.com/)**; see `@as-integrations/express4` for Express v4 support
-- **[Apollo Server v4](https://www.apollographql.com/docs/apollo-server/)**
+- **[Apollo Server v6](https://www.apollographql.com/docs/apollo-server/)**; use v1 of this package with Apollo Server v4 or v5
 
 ## **Installation**
 

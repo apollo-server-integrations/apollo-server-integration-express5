@@ -2,8 +2,6 @@
   extends: [
     "config:js-lib",
     "group:allNonMajor",
-    "group:jestPlusTSJest",
-    "group:jestPlusTypes",
     // Our default configuration. See https://github.com/apollographql/renovate-config-apollo-open-source
     "github>apollographql/renovate-config-apollo-open-source:default.json5"
   ],
@@ -14,7 +12,7 @@
     // versions we support.
     {
       matchPackageNames: ["@types/node"],
-      allowedVersions: "20.x",
+      allowedVersions: "22.x",
     },
   ],
 }

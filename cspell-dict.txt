@@ -1,3 +1,4 @@
 apollographql
 asynciterable
+vitest
 withrequired
