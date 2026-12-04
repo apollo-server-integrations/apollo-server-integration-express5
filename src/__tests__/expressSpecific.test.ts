@@ -199,3 +199,30 @@ it('supporting doubly-encoded variables example from migration guide', async () 
 
   await server.stop();
 });
+
+// The integration testsuite checks that execution actually stops when the
+// client disconnects, but only if the integration passes an AbortSignal to
+// Apollo Server (it skips that check otherwise), so make sure that we do.
+it('passes an AbortSignal to Apollo Server', async () => {
+  let signal: AbortSignal | undefined;
+  const server = new ApolloServer({
+    typeDefs: 'type Query { f: ID }',
+    plugins: [
+      {
+        // eslint-disable-next-line @typescript-eslint/require-await
+        async requestDidStart({ request }) {
+          signal = request.http?.signal;
+        },
+      },
+    ],
+  });
+  await server.start();
+  const app = express();
+  app.use(json(), expressMiddleware(server));
+
+  await request(app).post('/').send({ query: '{ f }' }).expect(200);
+  expect(signal).toBeInstanceOf(AbortSignal);
+  // The client did not go away, so the signal is not aborted.
+  expect(signal!.aborted).toBe(false);
+  await server.stop();
+});
