@@ -46,7 +46,7 @@ export function expressMiddleware<TContext extends BaseContext>(
     options?.context ?? defaultContext;
 
   // Return the middleware as a named function for observability.
-  return async function apolloGraphQL(req, res) {
+  return async function apolloServerMiddleware(req, res) {
     if (!('body' in req)) {
       // The json body-parser *always* initializes the `body` field on requests
       // when it runs.  (body-parser@1 (included in Express v4 as
