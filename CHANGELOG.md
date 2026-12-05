@@ -1,5 +1,13 @@
 # @as-integrations/express5
 
+## 2.0.0-alpha.3
+
+### Patch Changes
+
+- [#35](https://github.com/apollo-server-integrations/apollo-server-integration-express5/pull/35) [`ea119c3`](https://github.com/apollo-server-integrations/apollo-server-integration-express5/commit/ea119c33772f21e4377c6ef835413629c67b35ec) Thanks [@chdanielmueller](https://github.com/chdanielmueller)! - The middleware function is now a named function, for improved stack traces and other observability.
+
+- [#60](https://github.com/apollo-server-integrations/apollo-server-integration-express5/pull/60) [`bb42e31`](https://github.com/apollo-server-integrations/apollo-server-integration-express5/commit/bb42e31f7174ab5983defdd97491852e8cbc7fd5) Thanks [@glasser](https://github.com/glasser)! - Upgrade development dependencies, including the Express and `@types/express` versions the package is tested against.
+
 ## 2.0.0-alpha.2
 
 ### Major Changes
