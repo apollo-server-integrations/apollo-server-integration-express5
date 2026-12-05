@@ -3,7 +3,7 @@
 # It's what we use to set up tools in CI.
 
 [tools]
-node = "24.13.0"
+node = "26.14.0"
 npm = "11.21"
 
 [env]
