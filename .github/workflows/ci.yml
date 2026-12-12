@@ -19,7 +19,7 @@ jobs:
     name: Build and test with Node ${{ matrix.node }}
     steps:
     - uses: actions/checkout@v7
-    - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5
+    - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5
       with:
         mise_toml: |
           [tools]
@@ -32,7 +32,7 @@ jobs:
     name: Prettier
     steps:
     - uses: actions/checkout@v7
-    - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5
+    - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5
     - run: npm ci
     - run: npm run prettier-check
 
@@ -41,7 +41,7 @@ jobs:
     name: Lint
     steps:
     - uses: actions/checkout@v7
-    - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5
+    - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5
     - run: npm ci
     - run: npm run lint
 
@@ -50,7 +50,7 @@ jobs:
     name: Spell Check
     steps:
     - uses: actions/checkout@v7
-    - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5
+    - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5
     - run: npm ci
     - run: npm run spell-check
 
@@ -67,6 +67,6 @@ jobs:
       with:
         # This makes Actions fetch all Git history so that Changesets can generate changelogs with the correct commits
         fetch-depth: 0
-    - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5
+    - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5
     - run: npm ci
     - run: npm run changeset-check
